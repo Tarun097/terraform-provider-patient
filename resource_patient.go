@@ -1,3 +1,5 @@
+//"Here's how to create/read/update/delete patients"
+
 package main
 
 import (

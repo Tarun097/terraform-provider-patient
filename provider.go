@@ -1,3 +1,5 @@
+//"Here's what configuration I accept and what resources I provide"
+
 package main
 
 import (
@@ -24,6 +26,7 @@ func Provider() *schema.Provider {
 	}
 }
 
+// This function will be called when Terraform initializes the provider
 // providerConfigure configures the provider with the endpoint
 func providerConfigure(ctx context.Context, d *schema.ResourceData) (interface{}, diag.Diagnostics) {
 	endpoint := d.Get("endpoint").(string)

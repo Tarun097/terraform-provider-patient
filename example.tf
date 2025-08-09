@@ -7,10 +7,12 @@ terraform {
   }
 }
 
+# Provider configuration (separate block)
 provider "patient" {
   endpoint = "http://localhost:3000"
 }
 
+# Resource configuration
 resource "patient_resource" "example" {
   name    = "Jane Smith"
   age     = 28

@@ -114,6 +114,58 @@ make help     # Show all available targets
 4. Run `make apply` to apply changes
 5. Run `make destroy` to clean up
 
+## 📊 Configuration Flow Diagram
+
+Understanding how configuration flows from Terraform to your provider:
+
+```mermaid
+graph TD
+    A[Terraform Config] --> B[Provider Block]
+    A --> C[Resource Block]
+    
+    B --> |endpoint| D[providerConfigure Function]
+    C --> |name, age, address| E[Resource Data]
+    
+    D --> |returns string| F[Provider Config Object]
+    
+    F --> |m parameter| G[resourcePatientCreate]
+    E --> |d parameter| G
+    
+    G --> |HTTP POST| H[Patient API]
+    
+    subgraph "Terraform Configuration"
+        B
+        C
+    end
+    
+    subgraph "Provider Functions"
+        D
+        G
+    end
+    
+    subgraph "Function Parameters"
+        F
+        E
+    end
+```
+
+**Configuration Flow:**
+
+1. **Terraform reads** both provider and resource configurations
+2. **Provider config** (`endpoint`) → `providerConfigure()` → returned as `m interface{}` parameter
+3. **Resource config** (`name`, `age`, `address`) → passed as `d *schema.ResourceData` parameter
+4. **Both configs** are combined in resource functions to make API calls
+
+**Parameter Details:**
+- **m parameter**: `interface{}` type containing the provider configuration (endpoint URL)
+- **d parameter**: `*schema.ResourceData` type containing the resource configuration (name, age, address)
+- Both are passed to resource CRUD functions to make API calls
+
+**Key Points:**
+- Provider config flows through the `m interface{}` parameter
+- Resource config flows through the `d *schema.ResourceData` parameter
+- Both are combined in resource functions to make API calls
+
 ## API Integration
 
 The provider interacts with the following API endpoints:
