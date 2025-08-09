@@ -26,6 +26,9 @@ go.work
 *.tfplan
 *.tfplan.*
 
+# Ignore .terraformrc in root (but allow in examples)
+/.terraformrc
+
 # Crash log files
 crash.log
 crash.*.log
